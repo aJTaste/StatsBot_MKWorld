@@ -29,7 +29,8 @@ Thumbs.db
 .env
 
 # tests (legacy MK8DX bot sources kept for reference only)
-tests/
+tests/*
+!tests/test_calculation.py
 
 docs/summaries/
 docs/deployment.md
