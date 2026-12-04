@@ -16,16 +16,15 @@ class MmrDataError(ValueError):
 
 
 def calc_mmr_deltas(mmr_data: dict) -> dict:
+    missing_player_names = []
     for team in mmr_data["teams"]:
         for player in team["scores"]:
             if "prevMmr" not in player:
-                raise MmrDataError(
-                    f"prevMmrのキーがありません/Key prevMmr not found: {player['playerName']}"
-                )
-            if player["prevMmr"] is None:
-                raise MmrDataError(
-                    f"prevMmrがNone型です/prevMmr is None: {player['playerName']}"
-                )
+                missing_player_names.append(player["playerName"])
+    if missing_player_names:
+        raise MmrDataError(
+            f"Key `prevMmr` not found: {', '.join(missing_player_names)}"
+        )
 
     n_players = mmr_data["numPlayers"] / mmr_data["numTeams"]
     n_teams = mmr_data["numTeams"]
